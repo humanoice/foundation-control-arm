@@ -4,8 +4,8 @@ A learning experiment: **an AI model controls an SO-ARM 101 robot arm**. You cho
 
 | `--provider` | Model | API |
 |---|---|---|
-| `claude` (default) | Claude Fable 5.2 (`claude-fable-5-2`) | Anthropic Messages API |
-| `chatgpt` | GPT-6.2 Astra (`gpt-6.2-astra`) | OpenAI Responses API |
+| `chatgpt` (default) | GPT-6.3 Astra (`gpt-6.3-astra`) | OpenAI Responses API |
+| `claude` | Claude Fable 5.2 (`claude-fable-5-2`) | Anthropic Messages API |
 
 Both think at **medium** effort by default (change it with `--effort`).
 
@@ -127,7 +127,7 @@ the wrist camera and correct itself.
   ```
 
 - An **Anthropic API key**, for Claude (`--provider claude`, and voice mode)
-- An **OpenAI API key**, for ChatGPT (`--provider chatgpt`) and for voice mode (GPT-Live)
+- An **OpenAI API key**, for ChatGPT (the default in text mode) and for voice mode (GPT-Live)
 
 You only need the key of the provider you use. The voice mode needs both.
 
@@ -148,7 +148,7 @@ private):
 
 ```bash
 ANTHROPIC_API_KEY=sk-ant-...  # for --provider claude and voice-command
-OPENAI_API_KEY=sk-...         # for --provider chatgpt and voice-command
+OPENAI_API_KEY=sk-...         # for default text mode and voice-command
 ```
 
 ---
@@ -160,11 +160,11 @@ The simulation builds a MuJoCo scene from the same URDF that the IK uses. It has
 the real ones.
 
 ```bash
-# Text mode, simulated arm, Claude drives (the default)
+# Text mode, simulated arm, ChatGPT drives (the default)
 uv run foundation-control-arm --sim
 
-# Same, but ChatGPT drives
-uv run foundation-control-arm --sim --provider chatgpt
+# Same, but Claude drives
+uv run foundation-control-arm --sim --provider claude
 ```
 
 You will see a prompt:
@@ -174,7 +174,7 @@ Task (empty to quit): put the red cube on the yellow square
 ```
 
 At start it prints which model is driving, for example
-`ChatGPT (gpt-6.2-astra, effort medium) is driving the arm.` Then it prints what the model
+`ChatGPT (gpt-6.3-astra, effort medium) is driving the arm.` Then it prints what the model
 says (`Claude: ...` or `ChatGPT: ...`) and every tool call it makes
 (`-> move_gripper_to {...}`). Press **Enter** on an empty line to quit.
 
@@ -187,11 +187,11 @@ what each model is good at.
 ```bash
 # macOS
 uv run mjpython -m foundation_control_arm --sim --viewer
-uv run mjpython -m foundation_control_arm --sim --viewer --provider chatgpt
+uv run mjpython -m foundation_control_arm --sim --viewer --provider claude
 
 # Linux
 uv run foundation-control-arm --sim --viewer
-uv run foundation-control-arm --sim --viewer --provider chatgpt
+uv run foundation-control-arm --sim --viewer --provider claude
 ```
 
 ---
@@ -257,14 +257,14 @@ or different, pass the right numbers. Use `-1` to turn a camera off.
 ### Text mode
 
 ```bash
-uv run foundation-control-arm                       # Claude Fable 5.2 drives
-uv run foundation-control-arm --provider chatgpt    # GPT-6.2 Astra drives
+uv run foundation-control-arm                       # GPT-6.3 Astra drives
+uv run foundation-control-arm --provider claude     # Claude Fable 5.2 drives
 ```
 
 or with your own settings:
 
 ```bash
-uv run foundation-control-arm --provider chatgpt --effort high \
+uv run foundation-control-arm --effort high \
   --port /dev/tty.usbmodemXXXX --top-camera 0 --wrist-camera 1
 ```
 
@@ -306,7 +306,7 @@ Text mode only:
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--provider` | `claude` | Which model drives the arm: `claude` (Claude Fable 5.2) or `chatgpt` (GPT-6.2 Astra) |
+| `--provider` | `chatgpt` | Select `chatgpt` (GPT-6.3 Astra) or `claude` (Claude Fable 5.2) |
 
 Both commands accept:
 
@@ -367,8 +367,8 @@ A good order to read the code as a learner:
 | Asks you to calibrate, or joints move strangely | The `--id` does not match a calibration file. Redo step 5.2 with the same id |
 | Black or wrong camera image | Camera indexes are swapped or wrong. Run `uv run lerobot-find-cameras opencv`. On macOS, check camera permission |
 | `--viewer` crashes on macOS | Use `uv run mjpython -m foundation_control_arm --sim --viewer` instead of `uv run foundation-control-arm` |
-| `authentication_error` / missing API key | Check `.env` is in the repo root. It needs `ANTHROPIC_API_KEY` for `--provider claude`, `OPENAI_API_KEY` for `--provider chatgpt`, both for voice |
-| `model_not_found` with `--provider chatgpt` | Your OpenAI account may not have access to `gpt-6.2-astra` yet. Check your OpenAI organisation's model access |
+| `authentication_error` / missing API key | Check `.env` is in the repo root. Use `OPENAI_API_KEY` for the default text mode, `ANTHROPIC_API_KEY` for `--provider claude`, and both for voice |
+| `model_not_found` with ChatGPT | Your OpenAI account may not have access to `gpt-6.3-astra` yet. Check your OpenAI organisation's model access |
 | `uv sync` cannot find `lerobot` | LeRobot must be cloned at `../lerobot`, next to this repo |
 | The model says a point is "out of reach" | The target is beyond about 35 cm, or too far to reach while pointing straight down |
 | Voice assistant hears itself and loops | Don't use `--full-duplex` without headphones |

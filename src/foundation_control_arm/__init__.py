@@ -1,8 +1,8 @@
 """Let an AI model drive an SO-101 follower arm through tool calls.
 
-Pick the model with --provider: claude (Claude Fable 5.2, the default) or chatgpt (GPT-6.2 Astra).
+Pick the model with --provider: chatgpt (GPT-6.3 Astra, the default) or claude (Claude Fable 5.2).
 
-Run with:  uv run foundation-control-arm [--provider chatgpt]
+Run with:  uv run foundation-control-arm [--provider claude]
 Simulate:  uv run foundation-control-arm --sim            (MuJoCo, no hardware needed)
 Watch it:  uv run mjpython -m foundation_control_arm --sim --viewer
 """
@@ -26,7 +26,7 @@ from lerobot.robots.so_follower import SO101Follower, SO101FollowerConfig
 from .cartesian import ARM_JOINTS, REACH_CM, Cartesian
 
 CLAUDE_MODEL = "claude-fable-5-2"  # --provider claude, through Anthropic's Messages API
-CHATGPT_MODEL = "gpt-6.2-astra"  # --provider chatgpt, through OpenAI's Responses API
+CHATGPT_MODEL = "gpt-6.3-astra"  # --provider chatgpt, through OpenAI's Responses API
 EFFORTS = ["low", "medium", "high", "xhigh"]
 DEFAULT_PORT = "/dev/tty.usbmodem5B901522151"
 DEFAULT_ID = "humanoice_follower_arm"
@@ -407,7 +407,7 @@ def to_openai_content(blocks: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 class ChatGPTBrain:
-    """GPT-6.2 Astra through OpenAI's Responses API (it needs Responses for tool calling)."""
+    """GPT-6.3 Astra through OpenAI's Responses API."""
 
     label = "ChatGPT"
     model = CHATGPT_MODEL
@@ -562,9 +562,9 @@ def main() -> None:
     parser = make_parser(__doc__)
     parser.add_argument(
         "--provider",
-        default="claude",
+        default="chatgpt",
         choices=list(BRAINS),
-        help=f"which model drives the arm: claude ({CLAUDE_MODEL}) or chatgpt ({CHATGPT_MODEL})",
+        help=f"which model drives the arm: chatgpt ({CHATGPT_MODEL}, default) or claude ({CLAUDE_MODEL})",
     )
     args = parser.parse_args()
 
