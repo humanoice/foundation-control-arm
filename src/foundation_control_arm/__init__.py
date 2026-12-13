@@ -537,7 +537,7 @@ def make_parser(description: str | None) -> argparse.ArgumentParser:
     parser.add_argument("--top-camera", type=int, default=0, help="OpenCV index, -1 to disable")
     parser.add_argument("--wrist-camera", type=int, default=1, help="OpenCV index, -1 to disable")
     parser.add_argument(
-        "--effort", default="medium", choices=EFFORTS, help="how hard the model thinks before it answers"
+        "--effort", default="high", choices=EFFORTS, help="how hard the model thinks before it answers"
     )
     parser.add_argument("--p-gain", type=int, default=16, help="motor P gain; 32 is snappier")
     parser.add_argument("--sim", action="store_true", help="drive a MuJoCo simulation instead")

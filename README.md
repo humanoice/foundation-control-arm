@@ -7,7 +7,7 @@ A learning experiment: **an AI model controls an SO-ARM 101 robot arm**. You cho
 | `chatgpt` (default) | GPT-6.3 Astra (`gpt-6.3-astra`) | OpenAI Responses API |
 | `claude` | Claude Fable 5.2 (`claude-fable-5-2`) | Anthropic Messages API |
 
-Both think at **medium** effort by default (change it with `--effort`).
+Both use **high** reasoning effort by default, including in voice mode. Use `--effort` to change it.
 
 You type (or say) a task like *"pick up the red cube and put it on the yellow square"*. The
 model looks through the two cameras, decides where to move, and moves the arm with tool calls.
@@ -174,7 +174,7 @@ Task (empty to quit): put the red cube on the yellow square
 ```
 
 At start it prints which model is driving, for example
-`ChatGPT (gpt-6.3-astra, effort medium) is driving the arm.` Then it prints what the model
+`ChatGPT (gpt-6.3-astra, effort high) is driving the arm.` Then it prints what the model
 says (`Claude: ...` or `ChatGPT: ...`) and every tool call it makes
 (`-> move_gripper_to {...}`). Press **Enter** on an empty line to quit.
 
@@ -264,7 +264,7 @@ uv run foundation-control-arm --provider claude     # Claude Fable 5.2 drives
 or with your own settings:
 
 ```bash
-uv run foundation-control-arm --effort high \
+uv run foundation-control-arm --effort medium \
   --port /dev/tty.usbmodemXXXX --top-camera 0 --wrist-camera 1
 ```
 
@@ -316,7 +316,7 @@ Both commands accept:
 | `--id` | `humanoice_follower_arm` | Calibration id (from step 5.2) |
 | `--top-camera` | `0` | OpenCV index of the top camera, `-1` to disable |
 | `--wrist-camera` | `1` | OpenCV index of the wrist camera, `-1` to disable |
-| `--effort` | `medium` | How hard the model thinks: `low`, `medium`, `high`, `xhigh`. Higher is smarter but slower. Sent as `output_config.effort` to Claude and `reasoning.effort` to ChatGPT |
+| `--effort` | `high` | How hard the model thinks: `low`, `medium`, `high`, `xhigh`. Higher is smarter but slower. Sent as `output_config.effort` to Claude and `reasoning.effort` to ChatGPT |
 | `--p-gain` | `16` | Motor stiffness (P gain). `32` is snappier, lower is softer |
 | `--sim` | off | Use the MuJoCo simulation instead of the real arm |
 | `--viewer` | off | With `--sim`: open a 3D window (`mjpython` on macOS) |
